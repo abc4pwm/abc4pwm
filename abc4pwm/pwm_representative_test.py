@@ -150,7 +150,9 @@ def representaive_for_clusters(in_folder, clusters, ic, best_match_initial_motif
 
 
             potential_rep_index = np.unravel_index(np.argmax(sum(similarityMatrix), axis=None),sum(similarityMatrix).shape)
-            potential_rep_index = int(str(potential_rep_index).split(',')[0].split('(')[1])
+            #jbw 2026
+            #potential_rep_index = int(str(potential_rep_index).split(',')[0].split('(')[1])
+            potential_rep_index =  int(potential_rep_index[0])
             matrix1, matrix_string1, maximum_feq1, total_maximum1, info1 = read_energy_matrix(pwms[potential_rep_index])
 
             if best_match_initial_motif:

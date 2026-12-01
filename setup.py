@@ -2,6 +2,7 @@ from setuptools import setup
 
 
 #jbw 2024, here added four required pacakges!!
+#jbw 2026, added more required packages.
 #scikit-learn, requests','fpdf','pillow'
 setup(name='abc4pwm',
       version='0.1',
@@ -14,8 +15,8 @@ setup(name='abc4pwm',
       packages=['abc4pwm'],
       install_requires=[
           'numpy',
-          'scipy',
-          'weblogo',
+          'scipy','cooler','docopt','jsonschema',
+          'weblogo','matplotlib','pandas',
           'scikit-learn',
           'lxml','requests','fpdf','pillow',
           'bs4'

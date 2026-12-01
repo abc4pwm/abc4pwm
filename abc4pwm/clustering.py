@@ -27,10 +27,10 @@ from functools import partial
 from sklearn.cluster import AffinityPropagation
 
 class ClusteringPwm():
-
+    #jbw path_to_txt
     def __init__(self, input_folder_path,
                  output_folder_path,
-                 path_to_text_report='default',
+                 path_to_txt='default',
                  in_dbd = True,
                  minimum_pwms_in_dbd=5,
                  max_no_processors =5,
@@ -66,11 +66,11 @@ class ClusteringPwm():
 
         if not os.path.exists(output_folder_path):
             os.makedirs(output_folder_path, exist_ok=True)
-
-        if 'default' in path_to_text_report:
+        #jbw 2026
+        if 'default' in path_to_txt:
             path_to_text_reports = os.path.join(out_dir, "reports_in_text")
         else:
-            path_to_text_reports = path_to_text_report
+            path_to_text_reports = path_to_txt
         if not in_dbd:
             clusteringClassobj = non_dbd_ClusteringPwm(input_folder_path, output_folder_path, path_to_text_reports, seed, damp, max_iter, convergence_iter, preference)
             exit()

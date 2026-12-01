@@ -220,7 +220,9 @@ class ClusterQuality():
 
 
                     minimum_similarity_pwm_index = np.unravel_index(np.argmin(sum(similarityMatrix), axis=None), sum(similarityMatrix).shape)
-
+                    #jbw 2026
+                    minimum_similarity_pwm_index = int(minimum_similarity_pwm_index[0])
+                    
                     #jbw 2024
                     if len(pwms_full) > 1 :
                         #here we require both the size of cluster and mean passed threshold
@@ -242,31 +244,32 @@ class ClusterQuality():
                                 bad_pwms = [pwms_full[x] for x in del_from_pwms_list]
 
 
-                                #jbw 2024
+                                #jbw 2024, 2026
                                 f.writelines(str(cluster) +
                                       "\t" + str(uper_triangle_similarity_matrix.mean()) +
                                       "\t" + str(median(uper_triangle_similarity_matrix)) +
                                       "\t" + str(min(uper_triangle_similarity_matrix)) + " " +
-                                      str(minimum_similarity_pwm_index).split(',')[0].split('(')[1] +
+                                      str(minimum_similarity_pwm_index)  +
                                       "\t" + str(max(uper_triangle_similarity_matrix)) +
                                       "\t" + str(uper_triangle_similarity_matrix.std()) +
                                       "\t" + str(len(pwms_full)) +
                                       "\t" + str(len(bad_pwms)) +
                                       "\t" + str(int(((len(pwms_full)-len(bad_pwms))/len(pwms_full))*100)) )
                                 if len(bad_pwms) > 0:
-                                    f.writelines("%\t" + str([i[0] for i in bad_pwms_indexes]) + "\n")
+                                    #jbw 2026
+                                    f.writelines("%\t" + str([int(i[0]) for i in bad_pwms_indexes]) + "\n")
                                     total_bad_pwms += len(bad_pwms)
                                     for x in bad_pwms:
                                         shutil.move(x, dst_for_bad_pwms)
                                 else:
                                     f.writelines("\n")
                         else:
-                            #jbw 2024
+                            #jbw 2024, 2026 str(minimum_similarity_pwm_index).split(',')[0].split('(')[1]
                             f.writelines(str(cluster) +
                                          "\t" + str(uper_triangle_similarity_matrix.mean()) +
                                          "\t" + str(median(uper_triangle_similarity_matrix)) +
                                          "\t" + str(min(uper_triangle_similarity_matrix)) + " " +
-                                         str(minimum_similarity_pwm_index).split(',')[0].split('(')[1] +
+                                         str(minimum_similarity_pwm_index)  +
                                          "\t" + str(max(uper_triangle_similarity_matrix)) +
                                          "\t" + str(uper_triangle_similarity_matrix.std()) +
                                          "\t" + str(len(pwms_full)) +

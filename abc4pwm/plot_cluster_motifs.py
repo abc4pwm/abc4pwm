@@ -85,7 +85,9 @@ class plottingCluster():
         basewidth = 200
         wpercent = (basewidth/float(im1.size[0]))
         hsize = int((float(im1.size[1])*float(wpercent)))
-        im1 = im1.resize((basewidth,hsize), Image.ANTIALIAS)
+        #jbw 2026
+        #im1 = im1.resize((basewidth,hsize), Image.ANTIALIAS)
+        im1 = im1.resize((basewidth,hsize), Image.Resampling.LANCZOS)
         im1.save(temp)
 
 
